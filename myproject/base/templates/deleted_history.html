@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+{% block content %}
+<h2>Deleted Students</h2>
+<a href="{% url 'read_form' %}">Back</a>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Course</th>
+        <th>Grade</th>
+    </tr>
+    {% for s in data %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.rollno }}</td>
+        <td>{{ s.course }}</td>
+        <td>{{ s.student_grade.category }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No deleted students</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="profile-container">
+    <h2 class="profile-title">👤 Profile Page</h2>
+    <h5 class="welcome-text">✨ Welcome, {{ user.first_name }} {{ user.last_name }}! You've logged in successfully 😊</h5>
+
+    <div class="profile-details">
+        <p>🧑‍💻 <strong>Username:</strong> {{ user.username }}</p>
+        <p>📧 <strong>Email:</strong> {{ user.email }}</p>
+    </div>
+
+    <div class="profile-buttons">
+        <a href="{% url 'update_profile' %}" class="btn">🛠️ Update Profile</a>
+        <a href="{% url 'update_password' %}" class="btn">🔒 Update Password</a>
+    </div>
+</div>
+
+{% endblock %}

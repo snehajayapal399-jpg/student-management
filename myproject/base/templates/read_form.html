@@ -1,0 +1,49 @@
+{% extends 'main.html' %}
+{% block content %}
+<h2>Student List</h2>
+<form method="get">
+    {% csrf_token %}
+    <input type="text" name="q" placeholder="Search..." value="{{ search|default:'' }}">
+    <button type="submit">Search</button>
+</form>
+<a href="{% url 'create_form' %}">+ Add Student</a>
+<a href="{% url 'deleted_history' %}">View Deleted</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Course</th>
+        <th>Grade</th>
+        <th>Image</th>
+        <th>Video</th>
+        <th>Actions</th>
+    </tr>
+    {% for s in data %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.rollno }}</td>
+        <td>{{ s.course }}</td>
+        <td>{{ s.student_grade.category }}</td>
+        <td>
+            {% if s.image %}
+                <img src="{{ s.image.url }}" width="80">
+            {% endif %}
+        </td>
+        <td>
+            {% if s.video %}
+                <video width="120" controls>
+                    <source src="{{ s.video.url }}">
+                </video>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'update_form' s.id %}">Edit</a>
+            <a href="{% url 'delete_form' s.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No records found.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block content %}
+<h2>Grade Categories</h2>
+<a href="{% url 'create_category' %}">+ Add Category</a>
+<table border="1">
+    <tr>
+        <th>Category</th>
+    </tr>
+    {% for c in data %}
+    <tr>
+        <td>{{ c.category }}</td>
+    </tr>
+    {% empty %}
+    <tr><td>No categories yet</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
+
